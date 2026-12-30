@@ -19,7 +19,7 @@ export function TopBar({
   const { user } = useAuth()
 
   return (
-    <header className="border-b-3 border-ink bg-canvas">
+    <header className="print-hidden border-b-3 border-ink bg-canvas">
       <div className="mx-auto flex min-h-18 max-w-5xl items-center justify-between gap-4 px-4 md:px-6">
         <NavLink aria-label="Kipato home" className="flex items-center gap-2.5" to={homeTo}>
           <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center border-3 border-ink bg-ink text-sun">

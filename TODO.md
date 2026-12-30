@@ -29,7 +29,7 @@
 
 ## Next
 - [ ] SMTP credentials, then a password-reset screen
-- [ ] Statement link QR code for handing over in person
+- [x] Statement link QR code for handing over in person
 - [ ] Creditworthiness scoring (Sprint 3)
 
 ## App stores

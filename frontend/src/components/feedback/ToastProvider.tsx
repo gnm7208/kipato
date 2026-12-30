@@ -24,9 +24,9 @@ const toastIcons = {
 }
 
 const toastColors = {
-  success: 'border-jade bg-jade/15',
+  success: 'border-jade bg-[color-mix(in_srgb,var(--color-jade)_15%,var(--color-paper))]',
   info: 'border-ink bg-paper',
-  warning: 'border-ink bg-sun/25',
+  warning: 'border-ink bg-[color-mix(in_srgb,var(--color-sun)_25%,var(--color-paper))]',
   error: 'border-red-700 bg-red-50',
 }
 
@@ -50,7 +50,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div aria-label="Notifications" className="fixed inset-x-4 top-4 z-[70] mx-auto flex max-w-md flex-col gap-3" role="region">
+      <div aria-label="Notifications" className="print-hidden fixed inset-x-4 top-4 z-[70] mx-auto flex max-w-md flex-col gap-3" role="region">
         {toasts.map((toast) => (
           <ToastItemView dismiss={() => dismissToast(toast.id)} key={toast.id} toast={toast} />
         ))}

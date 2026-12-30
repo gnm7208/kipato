@@ -102,6 +102,11 @@ export function StatementActions({ statement }: { statement: Statement }) {
         </HardCard>
       ) : null}
 
+      <p className="text-xs leading-5 text-muted">
+        {shareUrl
+          ? 'The printed page carries a code a lender can scan to check it. A new link makes older printed codes stop working.'
+          : 'Share it before you print, and the page will carry a code a lender can scan to check it.'}
+      </p>
       <div className="grid grid-cols-2 gap-3">
         <BrutalistButton
           disabled={busy}

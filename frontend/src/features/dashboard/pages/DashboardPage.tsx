@@ -8,8 +8,13 @@ import { useAuth } from '../../auth/auth-context'
 import { EarningsHero } from '../components/EarningsHero'
 import { IncomeEntrySheet } from '../../income/components/IncomeEntrySheet'
 import { QuickActions } from '../components/QuickActions'
+import { SavingsNudge } from '../../savings/components/SavingsNudge'
 import { RecentActivity } from '../components/RecentActivity'
 import { ShieldCheck } from 'lucide-react'
+
+function greeting(hour = new Date().getHours()) {
+  return hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
+}
 
 export function DashboardPage() {
   const { user } = useAuth()
@@ -34,11 +39,12 @@ export function DashboardPage() {
       <div className="space-y-7">
         <section aria-labelledby="greeting-title">
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-muted">{new Intl.DateTimeFormat('en-KE', { weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' }).format(new Date())}</p>
-          <h1 className="font-display text-[clamp(2.6rem,11vw,4.3rem)] font-bold leading-[0.92] tracking-[-0.07em]" id="greeting-title">Good morning,<br /><span className="text-jade">{user?.full_name.split(' ')[0]}.</span></h1>
+          <h1 className="font-display text-[clamp(2.6rem,11vw,4.3rem)] font-bold leading-[0.92] tracking-[-0.07em]" id="greeting-title">{greeting()},<br /><span className="text-jade">{user?.full_name.split(' ')[0]}.</span></h1>
           <p className="mt-3 text-base font-medium text-muted">Keep your record moving.</p>
         </section>
         <EarningsHero comparison={comparison} entryCount={entries.length} />
         <QuickActions onLogCash={() => setSheetOpen(true)} />
+        {user ? <SavingsNudge dailyBreakdown={trendsQuery.data.daily_breakdown} userId={user.id} /> : null}
         <RecentActivity entries={entries} />
         <div className="flex items-center justify-between gap-3 border-2 border-ink bg-paper px-3 py-3.5">
           <div className="flex items-center gap-2.5">

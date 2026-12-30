@@ -121,6 +121,10 @@ logged with no signal plus a cache of the last successful reads;
 `src/lib/sync-engine.ts` drains the outbox on reconnect. Queued entries carry a
 `client_uuid` that the API de-duplicates on, so replays are safe.
 
+**Savings**: `src/lib/savings.ts` keeps goals in localStorage, per account. They
+are never sent to the API and never appear on a statement. `parseGoals` cleans
+whatever it reads, so extend it with any new field.
+
 **Roles**: the router sends admins to `/admin` (`AdminShell`, its own nav) and
 workers to `/app` (`AppShell`). An admin has no income of their own, so the
 worker dashboard would only ever show them zeros.

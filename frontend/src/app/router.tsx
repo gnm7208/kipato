@@ -18,6 +18,7 @@ const ImportsPage = lazy(() => import('../features/mpesa/pages/ImportsPage').the
 const StatementsPage = lazy(() => import('../features/statements/pages/StatementsPage').then((m) => ({ default: m.StatementsPage })))
 const StatementDetailPage = lazy(() => import('../features/statements/pages/StatementDetailPage').then((m) => ({ default: m.StatementDetailPage })))
 const SharedStatementPage = lazy(() => import('../features/statements/pages/SharedStatementPage').then((m) => ({ default: m.SharedStatementPage })))
+const SavingsPage = lazy(() => import('../features/savings/pages/SavingsPage').then((m) => ({ default: m.SavingsPage })))
 const ProfilePage = lazy(() => import('../features/profile/pages/ProfilePage').then((m) => ({ default: m.ProfilePage })))
 const AdminOverviewPage = lazy(() => import('../features/admin/pages/AdminOverviewPage').then((m) => ({ default: m.AdminOverviewPage })))
 const AdminWorkersPage = lazy(() => import('../features/admin/pages/AdminWorkersPage').then((m) => ({ default: m.AdminWorkersPage })))
@@ -68,6 +69,7 @@ export function AppRouter() {
           <Route path="imports" element={<ImportsPage />} />
           <Route path="statements" element={<StatementsPage />} />
           <Route path="statements/:statementId" element={<StatementDetailPage />} />
+          <Route path="savings" element={<SavingsPage />} />
           <Route path="profile" element={<ProfilePage />} />
         </Route>
       </Route>

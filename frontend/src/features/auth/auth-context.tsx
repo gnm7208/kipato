@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { repository } from '../../data/repository'
 import { ApiError, NetworkError, setUnauthorizedHandler } from '../../lib/http'
 import { clearOfflineData, readCache, writeCache } from '../../lib/offline-store'
+import { forgetGoals } from '../../lib/savings'
 import { refreshPendingCount, startSyncEngine } from '../../lib/sync-engine'
 import type { LoginPayload, RegisterPayload, User } from '../../types'
 
@@ -121,10 +122,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         throw error
       }
       // Same hygiene as logout: nothing of the deleted record stays on the phone.
+      if (user) forgetGoals(user.id)
       await clearOfflineData()
       clearAuth()
     },
-    [clearAuth],
+    [clearAuth, user],
   )
 
   const value = useMemo(

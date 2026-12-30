@@ -1,5 +1,5 @@
 import { CheckCircle2 } from 'lucide-react'
-import { HardCard } from '../../../components/ui'
+import { HardCard, QrCode } from '../../../components/ui'
 import { formatDate, formatDateRange, formatKsh, formatMethod } from '../../../lib/formatters'
 import { getMpesaShare } from '../../../lib/analytics'
 import type { StatementDetail, User } from '../../../types'
@@ -24,7 +24,12 @@ export function StatementTicket({ statement, user }: StatementTicketProps) {
         <div className="my-5 border-t-2 border-dashed border-ink/45" />
         <div className="mb-2 flex items-center justify-between gap-3"><span className="text-[0.64rem] font-bold uppercase tracking-[0.12em] text-muted">Representative entries</span><span className="text-[0.64rem] font-semibold text-muted">{displayEntries.length} of {statement.entry_count} shown</span></div>
         <div className="space-y-2">{displayEntries.map((entry) => <div className="flex items-center justify-between gap-3 border-b border-ink/15 pb-2 text-xs last:border-b-0" key={entry.id}><span className="min-w-0 truncate"><b className="font-display">{formatDate(entry.date)}</b><span className="ml-2 text-muted">{formatMethod(entry.method)} · {entry.note || 'Income record'}</span></span><b className="shrink-0 font-display">{formatKsh(entry.amount)}</b></div>)}</div>
-        <div className="mt-5 border-t-2 border-dashed border-ink/45 pt-4"><div aria-hidden="true" className="barcode h-9 w-full border-y-2 border-ink" /><div className="mt-2 flex items-center justify-between text-[0.58rem] font-bold uppercase tracking-[0.13em] text-muted"><span>Worker-owned record</span><span>{formatDate(statement.generated_at)}</span></div></div>
+        <div className="mt-5 border-t-2 border-dashed border-ink/45 pt-4">{statement.share_token ? (
+          <div className="flex items-center gap-4">
+            <QrCode className="h-28 w-28 shrink-0" label="QR code that opens this statement on Kipato" value={`${window.location.origin}/s/${statement.share_token}`} />
+            <div className="text-xs leading-5"><p className="font-display text-sm font-bold">Scan to check this record</p><p className="mt-1 text-muted">It opens this statement on {window.location.host}, so the figures can be compared.{statement.share_expires_at ? ` Works until ${formatDate(statement.share_expires_at)}.` : ''}</p></div>
+          </div>
+        ) : <div aria-hidden="true" className="barcode h-9 w-full border-y-2 border-ink" />}<div className="mt-2 flex items-center justify-between text-[0.58rem] font-bold uppercase tracking-[0.13em] text-muted"><span>Worker-owned record</span><span>{formatDate(statement.generated_at)}</span></div></div>
       </div>
       <div className="sr-only"><CheckCircle2 aria-hidden="true" /> This statement is a worker-owned record.</div>
     </HardCard>

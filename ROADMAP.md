@@ -28,7 +28,8 @@
 ## Sprint 3: Scoring (beyond MVP)
 - [ ] Creditworthiness score model
 - [x] Opt-in sharing to SACCO (revocable, expiring statement links)
-- [ ] Savings nudges
+- [x] Savings goals with a daily amount and a dashboard nudge (kept on the phone)
+- [ ] Savings goals that follow the account to a new phone (needs a table and a Neon migration)
 
 ## Known gaps
 - Bulk import reads a file the worker supplies. Reading the SMS inbox directly
