@@ -39,9 +39,10 @@ _INBOUND_RE = re.compile(r"\breceiv(?:ed|e)\b", re.IGNORECASE)
 _DMY_RE = re.compile(r"\bon\s+(\d{1,2})/(\d{1,2})/(\d{2,4})\b", re.IGNORECASE)
 _ISO_RE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 
+# Since March 2026 M-PESA hides the middle digits of the number: 0722***000.
 _SENDER_RE = re.compile(
     r"\bfrom\s+([A-Za-z][A-Za-z.'\- ]{1,60}?)"
-    r"(?=\s+(?:\+?254\d{9}|0\d{9}|\d{10,12})\b|\s+on\b|\s*[.,]|$)",
+    r"(?=\s+(?:\+?254\d{9}|0\d{9}|\d{10,12})\b|\s+\+?\d{3,6}[*xX•]|\s+on\b|\s*[.,]|$)",
     re.IGNORECASE,
 )
 

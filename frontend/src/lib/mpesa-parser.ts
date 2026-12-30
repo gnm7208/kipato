@@ -28,8 +28,9 @@ const INBOUND_RE = /\breceiv(?:ed|e)\b/i
 const DMY_RE = /\bon\s+(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/i
 const ISO_RE = /\b(\d{4})-(\d{2})-(\d{2})\b/
 
+// Since March 2026 M-PESA hides the middle digits of the number: 0722***000.
 const SENDER_RE =
-  /\bfrom\s+([A-Za-z][A-Za-z.'\- ]{1,60}?)(?=\s+(?:\+?254\d{9}|0\d{9}|\d{10,12})\b|\s+on\b|\s*[.,]|$)/i
+  /\bfrom\s+([A-Za-z][A-Za-z.'\- ]{1,60}?)(?=\s+(?:\+?254\d{9}|0\d{9}|\d{10,12})\b|\s+\+?\d{3,6}[*xX•]|\s+on\b|\s*[.,]|$)/i
 
 // Fallback for hand-typed lines: "2026-09-01 Received 1000.00 from ...".
 const PLAIN_RE = /(\d{4}-\d{2}-\d{2}).*?(\d[\d,]*\.\d{2})/

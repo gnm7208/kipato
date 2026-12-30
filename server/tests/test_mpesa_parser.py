@@ -83,3 +83,13 @@ def test_rejects_impossible_date():
     assert parse_mpesa_text(
         "QQ11WW22EE Confirmed. You have received Ksh100.00 from X on 45/13/26 at 9:00 AM"
     ) == []
+
+
+def test_reads_the_sender_when_mpesa_hides_part_of_the_number():
+    text = (
+        "TCO7A1B2C3 Confirmed. You have received Ksh500.00 from JANE WANJIKU 0722***000 "
+        "on 24/3/26 at 2:30 PM. New M-PESA balance is Ksh1,200.00."
+    )
+    (entry,) = parse_mpesa_text(text)
+    assert entry["sender"] == "JANE WANJIKU"
+    assert entry["amount"] == 500

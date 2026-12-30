@@ -76,4 +76,13 @@ describe('parseMpesaText', () => {
       parseMpesaText('QQ11WW22EE Confirmed. You have received Ksh100.00 from X on 45/13/26 at 9:00 AM'),
     ).toEqual([])
   })
+
+  it('reads the sender when M-PESA hides part of the number', () => {
+    const [entry] = parseMpesaText(
+      'TCO7A1B2C3 Confirmed. You have received Ksh500.00 from JANE WANJIKU 0722***000 ' +
+        'on 24/3/26 at 2:30 PM. New M-PESA balance is Ksh1,200.00.',
+    )
+    expect(entry.sender).toBe('JANE WANJIKU')
+    expect(entry.amount).toBe(500)
+  })
 })
