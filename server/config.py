@@ -53,7 +53,13 @@ class Config:
             # previous value in place would hand SQLite pool arguments it
             # rejects outright.
             cls.SQLALCHEMY_ENGINE_OPTIONS = {}
-        cls.SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key-change-in-production")
+        cls.SECRET_KEY = os.environ["SECRET_KEY"]
+        live = os.getenv("VERCEL") or os.getenv("RENDER")
+        if live and "change-in-production" in cls.SECRET_KEY:
+            raise RuntimeError(
+                "SECRET_KEY is still the example from this public repository. With it anybody "
+                "could sign in as anybody. Set a random one."
+            )
         cls.FLASK_DEBUG = os.getenv("FLASK_DEBUG", "false").lower() == "true"
         cls.FLASK_HOST = os.getenv("FLASK_HOST", "0.0.0.0")
         cls.FLASK_PORT = int(os.getenv("FLASK_PORT", 5000))

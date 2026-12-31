@@ -101,3 +101,31 @@ def test_admin_platform_stats(client, worker):
     assert stats["worker_count"] == 1
     assert stats["entry_count"] == 1
     assert stats["total_income"] == 750.0
+
+
+def test_the_public_demo_admin_sees_only_made_up_workers(client, worker):
+    client.post("/api/auth/register", json={
+        "phone": "+254799000111", "full_name": "Real Person", "password": "securepassword123",
+    })
+    client.post("/api/income/entries", json={
+        "amount": 9000, "date": "2026-09-04", "method": "cash",
+    })
+    real_id = User.query.filter_by(phone="+254799000111").first().id
+    client.post("/api/auth/logout")
+
+    login_as_admin(client)
+    listed = client.get("/api/admin/workers").get_json()["workers"]
+    assert [w["phone"] for w in listed] == ["+254700000001"]
+    for path in ("", "/entries", "/statements"):
+        assert client.get("/api/admin/workers/{}{}".format(real_id, path)).status_code == 404
+    stats = client.get("/api/admin/stats").get_json()
+    assert (stats["worker_count"], stats["total_income"]) == (1, 750.0)
+
+
+def test_another_admin_sees_everybody(client, worker):
+    client.post("/api/auth/register", json={
+        "phone": "+254799000222", "full_name": "Real Admin", "password": "securepassword123",
+    })
+    User.query.filter_by(phone="+254799000222").first().set_role_by_name("admin")
+    db.session.commit()
+    assert client.get("/api/admin/workers/{}".format(worker)).status_code == 200

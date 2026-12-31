@@ -1,3 +1,4 @@
+import pytest
 
 
 def test_register(client):
@@ -286,3 +287,32 @@ def test_delete_account_removes_user_and_their_records(client):
     assert client.post("/api/auth/register", json={
         "phone": "+254700000001", "full_name": "Fresh Start", "password": "securepassword123",
     }).status_code == 201
+
+
+def test_a_new_password_signs_out_every_other_phone(app, client, mail_enabled):
+    from server.models import User
+
+    _register(client, email="worker@example.com")
+    other_phone = app.test_client()
+    other_phone.post("/api/auth/login", json={
+        "phone": "+254700000001", "password": "securepassword123",
+    })
+    assert other_phone.get("/api/auth/me").status_code == 200
+
+    client.post("/api/auth/password/forgot", json={"phone": "+254700000001"})
+    token = User.query.filter_by(phone="+254700000001").first().reset_token
+    client.post("/api/auth/password/reset", json={
+        "token": token, "password": "a-brand-new-password",
+    })
+    assert client.get("/api/auth/me").status_code == 200
+    assert other_phone.get("/api/auth/me").status_code == 401
+
+
+def test_goes_live_only_with_its_own_secret(monkeypatch):
+    from server.config import Config
+
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setenv("DATABASE_URL", "sqlite:///:memory:")
+    monkeypatch.setenv("SECRET_KEY", "your-super-secret-key-change-in-production")
+    with pytest.raises(RuntimeError):
+        Config.validate()

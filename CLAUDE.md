@@ -106,6 +106,10 @@ seeds roles before starting.
 - All routes under `/api/` prefix
 - Blueprints: `/api/auth`, `/api/income`, `/api/mpesa`, `/api/statements`, `/api/admin`
 - Rate limiting enabled via Flask-Limiter
+- Sign in through `sign_in()` in `rbac.py`. It stores a stamp of the password, so a new password ends other sign-ins
+- The demo admin's password is public. Admin routes read workers through `visible_workers()`, which shows that account
+  the seeded workers only
+- A live server refuses to start with the example `SECRET_KEY`
 - CORS configured for frontend origins via `FRONTEND_ORIGINS`
 
 **Error Handling**: Structured JSON error responses with consistent format via global error handlers.

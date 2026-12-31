@@ -12,5 +12,7 @@ cors = CORS()
 # RATELIMIT_STORAGE_URI and leave the app counting in process memory.
 limiter = Limiter(
     key_func=get_remote_address,
-    default_limits=["200 per day", "50 per hour"],
+    # One phone network can put many people behind one address, so these are generous.
+    # Sign-in, resets and imports have their own, much lower limits.
+    default_limits=["5000 per day", "600 per hour"],
 )

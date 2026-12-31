@@ -13,8 +13,27 @@ from sqlalchemy import func, or_
 from server.extensions import db
 from server.models import IncomeEntry, MpesaImport, Statement, User
 from server.rbac import admin_required
+from server.seed_data import DEMO_ADMIN_PHONE, WORKER_PROFILES
 
 admin_bp = Blueprint("admin", __name__)
+
+DEMO_WORKER_PHONES = [profile["phone"] for profile in WORKER_PROFILES]
+
+
+def visible_workers():
+    """The workers this administrator may read.
+
+    The demo administrator's password is in the README, and real people sign up on the same
+    server. That account sees the made-up workers only.
+    """
+    query = User.query.join(User.role).filter_by(name="worker")
+    if g.current_user.phone == DEMO_ADMIN_PHONE:
+        query = query.filter(User.phone.in_(DEMO_WORKER_PHONES))
+    return query
+
+
+def _find_worker(worker_id):
+    return visible_workers().filter(User.id == worker_id).first()
 
 
 @admin_bp.route("/workers", methods=["GET"])
@@ -24,7 +43,7 @@ def list_workers():
     per_page = min(request.args.get("per_page", 20, type=int), 100)
     search = (request.args.get("search") or "").strip()
 
-    query = User.query.join(User.role).filter_by(name="worker")
+    query = visible_workers()
     if search:
         pattern = "%{}%".format(search)
         query = query.filter(or_(
@@ -55,7 +74,7 @@ def list_workers():
 @admin_bp.route("/workers/<int:worker_id>", methods=["GET"])
 @admin_required
 def get_worker(worker_id):
-    worker = db.session.get(User, worker_id)
+    worker = _find_worker(worker_id)
     if worker is None:
         return jsonify({"error": "Worker not found"}), 404
 
@@ -69,7 +88,7 @@ def get_worker(worker_id):
 @admin_bp.route("/workers/<int:worker_id>/entries", methods=["GET"])
 @admin_required
 def list_worker_entries(worker_id):
-    worker = db.session.get(User, worker_id)
+    worker = _find_worker(worker_id)
     if worker is None:
         return jsonify({"error": "Worker not found"}), 404
 
@@ -106,7 +125,7 @@ def list_worker_entries(worker_id):
 @admin_bp.route("/workers/<int:worker_id>/statements", methods=["GET"])
 @admin_required
 def list_worker_statements(worker_id):
-    worker = db.session.get(User, worker_id)
+    worker = _find_worker(worker_id)
     if worker is None:
         return jsonify({"error": "Worker not found"}), 404
 
@@ -119,16 +138,23 @@ def list_worker_statements(worker_id):
 @admin_bp.route("/stats", methods=["GET"])
 @admin_required
 def platform_stats():
-    worker_count = User.query.join(User.role).filter_by(name="worker").count()
-    entry_count = IncomeEntry.query.count()
-    total_income = db.session.query(func.coalesce(func.sum(IncomeEntry.amount), 0)).scalar()
+    ids = visible_workers().with_entities(User.id).scalar_subquery()
+
+    def count(model):
+        return model.query.filter(model.worker_id.in_(ids)).count()
+
+    total_income = (
+        db.session.query(func.coalesce(func.sum(IncomeEntry.amount), 0))
+        .filter(IncomeEntry.worker_id.in_(ids))
+        .scalar()
+    )
 
     return jsonify({
-        "worker_count": worker_count,
-        "entry_count": entry_count,
+        "worker_count": visible_workers().count(),
+        "entry_count": count(IncomeEntry),
         "total_income": float(total_income or 0),
-        "import_count": MpesaImport.query.count(),
-        "statement_count": Statement.query.count(),
+        "import_count": count(MpesaImport),
+        "statement_count": count(Statement),
         "generated_by": g.current_user.to_dict()["full_name"],
     }), 200
 

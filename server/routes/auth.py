@@ -6,7 +6,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from server.extensions import db, limiter
 from server.models import Role, User
-from server.rbac import login_required
+from server.rbac import login_required, sign_in
 from server.utils.mailer import email_is_configured, send_email
 from server.utils.timeutils import now_utc
 from server.utils.validators import (
@@ -65,8 +65,7 @@ def register():
     db.session.add(user)
     db.session.commit()
 
-    session["user_id"] = user.id
-    session.permanent = True
+    sign_in(user)
 
     return jsonify({
         "message": "Registration successful",
@@ -88,8 +87,7 @@ def login():
     if not user or not check_password_hash(user.password_hash, password):
         return jsonify({"error": "Invalid credentials"}), 401
 
-    session["user_id"] = user.id
-    session.permanent = True
+    sign_in(user)
 
     return jsonify({
         "message": "Login successful",
@@ -307,8 +305,7 @@ def reset_password():
 
     # Whoever asked for the reset proved control of the mailbox; signing them in
     # saves a second trip through the login screen.
-    session["user_id"] = user.id
-    session.permanent = True
+    sign_in(user)
 
     return jsonify({
         "message": "Password updated",

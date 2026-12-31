@@ -14,7 +14,8 @@
 Signing in as the worker opens their own record; signing in as the admin opens
 the verification desk at `/admin`. The demo carries ten seeded workers with
 several months of history each — all of it generated, none of it real. Anyone
-with the link can sign in, so treat the demo database as public.
+with the link can sign in, so treat the demo accounts as public. The demo admin
+sees the seeded workers only, never anybody who signed up for real.
 
 Source: [github.com/gnm7208/kipato](https://github.com/gnm7208/kipato)
 
