@@ -43,8 +43,8 @@
 - [x] PWA hardened: PNG + maskable icons, brand mark, Apple meta, offline shell
 - [x] Digital Asset Links + Android signing key + TWA project (`../store-packaging/kipato`)
 - [x] Privacy policy at `/privacy.html`, store listing copy
-- [ ] Deploy (push to `main`) so manifest, icons, assetlinks and privacy page are live
-- [ ] GitHub Release with the signed APK
+- [x] Deploy (push to `main`) so manifest, icons, assetlinks and privacy page are live
+- [x] GitHub Release with the signed APK
 - [ ] Microsoft Store listing via PWABuilder (free individual account)
 - [ ] Amazon Appstore / Samsung Galaxy Store (free) with the same APK
 - [ ] Google Play once the $25 registration is paid (12-tester closed test for 14 days first)

@@ -33,7 +33,7 @@
 - [ ] Creditworthiness scoring (Sprint 3)
 
 ## App stores
-- [ ] Push PWA/store changes and confirm `https://kipato.vercel.app/.well-known/assetlinks.json` returns JSON
-- [ ] Upload signed APK to GitHub Releases (v1.0.0)
+- [x] `https://kipato.vercel.app/.well-known/assetlinks.json` returns JSON
+- [x] Upload signed APK to GitHub Releases (v1.0.0)
 - [ ] Submit to Microsoft Store via PWABuilder
 - [x] In-app account deletion

@@ -1,32 +1,32 @@
-# React + TypeScript + Vite
+# Kipato website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19, TypeScript, Vite, Tailwind CSS 4 and TanStack Query. The [main README](../README.md) covers the whole project,
+the server and the settings.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+cp .env.example .env.local
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+It starts on made-up data and needs no server. Set `VITE_DATA_MODE=api` and `VITE_API_BASE_URL` to use the real one.
+
+## Checks
+
+```sh
+npm run lint
+npm test
+npm run build
+```
+
+## Layout
+
+- `src/features/`: one folder for each part of the app, such as income, M-PESA, savings and statements
+- `src/data/`: the only way screens get data. `repository.ts` chooses between `mock/` and `api/`
+- `src/lib/`: reading M-PESA messages, saving offline and sending later, savings
+- `src/components/`: shared parts, with the basic ones in `ui/`
+- `src/app/`: pages and their addresses, and what wraps them
+
+Everything named `VITE_` is readable in the published page, so secrets belong on the server.
